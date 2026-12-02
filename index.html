@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f172a">
+<title>Scratch Learning Arena v2.0 | Informatika TDZ</title>
+<style>
+:root{--navy:#0f172a;--blue:#2563eb;--cyan:#06b6d4;--mint:#10b981;--orange:#f59e0b;--bg:#f4f7fb;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer;border:0}.app{min-height:100vh}.topbar{background:var(--navy);color:#fff;padding:14px max(18px,calc((100vw - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5;box-shadow:0 5px 18px #0f172a22}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.2px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#f59e0b,#fb923c);display:grid;place-items:center;color:#111827;font-size:20px}.brand small{display:block;color:#a5b4fc;font-weight:600;font-size:10px;letter-spacing:1.5px}
+.top-right{display:flex;align-items:center;gap:10px}.pill{background:#ffffff18;border:1px solid #ffffff22;padding:7px 11px;border-radius:99px;font-size:12px;color:#e2e8f0}
+.layout{max-width:1180px;margin:auto;padding:24px 18px 50px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px}
+.sidebar{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;height:max-content;position:sticky;top:82px}
+.navbtn{width:100%;display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;background:transparent;text-align:left;color:#475569;margin:2px 0;font-weight:650}.navbtn:hover,.navbtn.active{background:#eff6ff;color:#1d4ed8}.navicon{width:24px;text-align:center;font-size:17px}.side-label{font-size:10px;color:#94a3b8;font-weight:800;letter-spacing:1.3px;padding:13px 12px 5px}
+.content{min-width:0}.hero{background:linear-gradient(120deg,#111c38,#1d4ed8 65%,#0891b2);color:#fff;border-radius:22px;padding:28px;position:relative;overflow:hidden;box-shadow:0 14px 35px #1e40af22}.hero:after{content:"</>";position:absolute;right:25px;bottom:-25px;font-size:120px;font-weight:900;color:#ffffff13}.eyebrow{font-size:11px;letter-spacing:1.7px;font-weight:850;color:#bae6fd}.hero h1{font-size:clamp(27px,4vw,42px);line-height:1.1;margin:10px 0}.hero p{max-width:590px;color:#dbeafe;margin:0 0 20px}.btn{padding:10px 15px;border-radius:11px;font-weight:750;background:var(--blue);color:#fff;box-shadow:0 5px 12px #2563eb22}.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}.btn.light{background:#fff;color:#1d4ed8}.btn.dark{background:var(--navy)}.btn.orange{background:#f59e0b;color:#111827}.btn.ghost{background:#eff6ff;color:#1d4ed8;box-shadow:none}.btn.small{padding:7px 10px;font-size:12px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:25px 0 13px}.section-head h2{font-size:20px;margin:0}.muted{color:var(--muted)}.smalltext{font-size:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:17px}.stat,.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}.stat strong{display:block;font-size:24px;line-height:1.2}.stat span{font-size:12px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.lesson{display:flex;gap:13px;align-items:flex-start}.levelno{width:42px;height:42px;flex:0 0 42px;border-radius:13px;display:grid;place-items:center;background:#eff6ff;color:#1d4ed8;font-weight:900}.lesson h3{font-size:15px;margin:0 0 3px}.lesson p{font-size:12px;color:var(--muted);margin:0 0 10px}.tag{font-size:10px;font-weight:800;padding:4px 8px;border-radius:99px;background:#ecfdf5;color:#047857}.tag.lock{background:#f1f5f9;color:#64748b}.progress{height:9px;border-radius:99px;background:#e2e8f0;overflow:hidden}.progress>i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#06b6d4);border-radius:99px;width:0}
+.page-title{margin:4px 0 5px;font-size:27px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:15px}.panel h3{margin:0 0 8px}.callout{background:#eff6ff;border-left:4px solid #3b82f6;padding:13px 15px;border-radius:9px;margin:14px 0}.code{font-family:ui-monospace,SFMono-Regular,monospace;background:#0f172a;color:#e2e8f0;padding:13px;border-radius:12px;overflow:auto}
+.sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.block-bank{display:flex;flex-wrap:wrap;gap:8px}.block{padding:9px 12px;border-radius:9px;color:#fff;font-size:12px;font-weight:800;box-shadow:inset 0 -3px #0002}.motion{background:#3b82f6}.looks{background:#8b5cf6}.event{background:#f59e0b;color:#1f2937}.control{background:#f97316}.sound{background:#ec4899}.workspace{min-height:190px;border:2px dashed #cbd5e1;border-radius:14px;padding:12px;background:#f8fafc}.workspace .block{display:block;width:max-content;max-width:100%;margin:6px 0;cursor:pointer}.stage{height:190px;background:linear-gradient(#dbeafe,#f0f9ff);border:1px solid #bfdbfe;border-radius:14px;display:grid;place-items:center;position:relative;overflow:hidden}.cat{font-size:48px;transition:transform .4s}.stage-label{position:absolute;top:9px;left:11px;font-size:10px;font-weight:800;color:#64748b}.quiz-option{display:block;width:100%;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:#fff;margin:8px 0}.quiz-option:hover{border-color:#60a5fa;background:#eff6ff}.quiz-option.correct{border-color:#10b981;background:#ecfdf5}.quiz-option.wrong{border-color:#ef4444;background:#fef2f2}.feedback{padding:12px;border-radius:10px;margin-top:10px}.feedback.good{background:#ecfdf5;color:#065f46}.feedback.bad{background:#fef2f2;color:#991b1b}
+.footer{text-align:center;color:#94a3b8;font-size:11px;padding:20px}.hidden{display:none!important}.badge{display:inline-block;background:#fef3c7;color:#92400e;padding:4px 9px;border-radius:99px;font-size:11px;font-weight:800}
+@media(max-width:760px){.layout{grid-template-columns:1fr;padding:14px 12px 35px}.sidebar{position:static;display:flex;overflow:auto;gap:4px;padding:7px}.side-label{display:none}.navbtn{width:auto;white-space:nowrap;padding:9px 11px;font-size:12px}.navicon{display:none}.topbar{padding:10px 13px}.pill.hide-mobile{display:none}.hero{padding:22px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:20px}.grid,.sim-grid{grid-template-columns:1fr}.panel{padding:15px}.section-head{align-items:start;flex-direction:column}}
+
+/* v2.0 Scratch-like workspace */
+.sla2-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sla2-editor{display:grid;grid-template-columns:minmax(190px, .85fr) minmax(280px,1.2fr) minmax(220px,.9fr);gap:12px;align-items:stretch}
+.sla2-pane{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px;min-width:0}
+.sla2-pane h3{margin:0 0 10px;font-size:15px}
+.sla2-palette{display:flex;flex-direction:column;gap:8px}
+.sla2-block{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:11px 12px;border-radius:10px;color:#fff;font-weight:800;font-size:12px;text-align:left;box-shadow:inset 0 -3px #0002;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.sla2-block.event{background:#f5a623;color:#252525}
+.sla2-block.motion{background:#3285dc}
+.sla2-block.looks{background:#8957c8}
+.sla2-block .block-hint{font-size:10px;font-weight:600;opacity:.85}
+.sla2-workspace{min-height:280px;padding:12px;border:2px dashed #a9bdd6;border-radius:13px;background-color:#f8fbff;background-image:radial-gradient(#d5dfec 1px,transparent 1px);background-size:16px 16px;transition:.15s}
+.sla2-workspace.drag-over{border-color:#2563eb;background-color:#eff6ff}
+.sla2-empty{min-height:240px;display:grid;place-items:center;text-align:center;color:#718096;font-size:13px;padding:15px}
+.sla2-stack-block{display:flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:0 0 5px;cursor:grab;touch-action:none}
+.sla2-stack-block.dragging{opacity:.35}
+.sla2-stack-block .sla2-block{width:auto;max-width:calc(100% - 30px);min-width:185px;cursor:grab}
+.sla2-remove{width:27px;height:27px;border-radius:8px;background:#e2e8f0;color:#334155;font-weight:900;flex:none}
+.sla2-insertion{height:5px;border-radius:9px;background:#2563eb;margin:4px 0}
+.sla2-stage{height:245px;border-radius:13px;border:1px solid #bfdbfe;background:linear-gradient(180deg,#dbeafe 0%,#f0f9ff 100%);position:relative;overflow:hidden;display:grid;place-items:center}
+.sla2-stage:before{content:"";position:absolute;inset:auto 0 0;height:28px;background:#bbf7d0;border-top:2px solid #86c89c}
+.sla2-cat{position:absolute;left:calc(50% - 25px);top:calc(50% - 27px);font-size:48px;z-index:1;transition:left .35s ease,top .35s ease,transform .35s ease}
+.sla2-speech{position:absolute;top:18px;left:50%;transform:translateX(-50%);background:white;border:2px solid #94a3b8;border-radius:12px;padding:6px 10px;font-size:12px;font-weight:700;z-index:2;max-width:90%;display:none}
+.sla2-stage-label{position:absolute;top:8px;left:10px;font-size:10px;font-weight:900;color:#64748b;z-index:2}
+.sla2-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sla2-mission{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);padding:11px;border-radius:12px;margin:8px 0;background:#fff}
+.sla2-mission.active{border-color:#60a5fa;background:#eff6ff}
+.sla2-mission button{background:none;text-align:left;padding:0;flex:1;color:inherit}
+.sla2-mission small{display:block;color:var(--muted);margin-top:2px}
+.sla2-help{font-size:12px;color:#64748b;margin:8px 0 0}
+.sla2-toast{padding:10px 12px;border-radius:10px;background:#eff6ff;color:#1e40af;font-size:13px;margin-top:10px}
+.sla2-touch-ghost{position:fixed;z-index:9999;pointer-events:none;opacity:.92;transform:translate(-50%,-50%);width:210px;box-shadow:0 12px 30px #0f172a33}
+.sla2-tag{display:inline-block;border-radius:20px;padding:3px 8px;background:#e0f2fe;color:#075985;font-size:10px;font-weight:800}
+@media(max-width:850px){.sla2-editor{grid-template-columns:1fr}.sla2-palette{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.sla2-stage{height:220px}.sla2-workspace{min-height:190px}.sla2-empty{min-height:150px}}
+@media(max-width:420px){.sla2-palette{grid-template-columns:1fr}.sla2-stack-block .sla2-block{min-width:0}.sla2-pane{padding:11px}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <div class="brand"><div class="logo">🐱</div><div>INFORMATIKA TDZ<small>SCRATCH LEARNING ARENA</small></div></div>
+ <div class="top-right"><span class="pill hide-mobile">SMP KELAS VII</span><span class="pill">⭐ <b id="topPoints">0</b> Poin</span></div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+ <div class="side-label">MENU BELAJAR</div>
+ <button class="navbtn active" data-page="home"><span class="navicon">🏠</span>Beranda</button>
+ <button class="navbtn" data-page="lessons"><span class="navicon">📚</span>Peta Belajar</button>
+ <button class="navbtn" data-page="simulator"><span class="navicon">🧩</span>Scratch Simulator</button>
+ <button class="navbtn" data-page="quiz"><span class="navicon">🎯</span>Quiz Arena</button>
+ <button class="navbtn" data-page="project"><span class="navicon">🚀</span>Mini Project</button>
+ <button class="navbtn" data-page="achievement"><span class="navicon">🏆</span>Prestasi</button>
+ <div class="side-label">PENGATURAN</div>
+ <button class="navbtn" id="resetBtn"><span class="navicon">↻</span>Reset Progres</button>
+ <button class="navbtn" onclick="exportProgress()"><span class="navicon">⬇</span>Ekspor Progres</button>
+ <label class="navbtn" style="cursor:pointer"><span class="navicon">⬆</span>Impor Progres<input type="file" accept="application/json,.json" onchange="importProgress(this)" hidden></label>
+</aside>
+<main class="content" id="main"></main>
+</div>
+<div class="footer">INFORMATIKA TDZ · Media pembelajaran interaktif Scratch · Versi 1.0</div>
+</div>
+<script>
+const lessons=[
+ {title:"Mengenal Scratch",desc:"Memahami fungsi Scratch dan area kerjanya.",detail:"Scratch adalah lingkungan pemrograman visual. Kita membuat program dengan menyusun blok perintah, bukan mengetik semua kode.",task:"Sebutkan tiga bagian utama yang terlihat pada editor Scratch.",blocks:["Stage (panggung)","Sprite (objek/karakter)","Area kode dan palet blok"]},
+ {title:"Sprite dan Stage",desc:"Mengenal karakter dan panggung.",detail:"Sprite adalah objek atau karakter yang dapat diberi perintah. Stage adalah tempat sprite tampil dan beraksi.",task:"Pilih sprite, lalu tentukan panggung yang sesuai dengan cerita.",blocks:["Sprite = objek yang diprogram","Stage = tempat aksi berlangsung"]},
+ {title:"Motion",desc:"Menggerakkan sprite dengan blok gerak.",detail:"Kelompok Motion mengatur posisi dan gerakan sprite. Contohnya move 10 steps, turn 15 degrees, dan go to x:y.",task:"Susun blok ketika bendera hijau diklik lalu gerakkan sprite 10 langkah.",blocks:["move (10) steps","turn ↻ (15) degrees","go to x:0 y:0"]},
+ {title:"Looks dan Sound",desc:"Mengubah tampilan dan menambahkan suara.",detail:"Looks mengatur kostum, ukuran, dan balon percakapan. Sound mengatur efek suara atau musik.",task:"Buat sprite mengatakan Halo selama 2 detik.",blocks:["say [Halo!] for (2) seconds","switch costume to [costume2]","play sound [pop]"]},
+ {title:"Events",desc:"Menentukan kapan program dimulai.",detail:"Events memicu jalannya skrip. Contohnya when green flag clicked, when this sprite clicked, dan when key pressed.",task:"Buat sprite bergerak ketika tombol panah ditekan.",blocks:["when green flag clicked","when [space] key pressed","when this sprite clicked"]},
+ {title:"Control",desc:"Mengatur pengulangan dan kondisi.",detail:"Control mengatur alur program. Repeat mengulang sejumlah kali, forever mengulang terus, dan if memeriksa kondisi.",task:"Gunakan repeat untuk mengulang gerakan sebanyak 4 kali.",blocks:["repeat (4)","forever","if <> then"]},
+ {title:"Mini Project",desc:"Menggabungkan blok menjadi karya sederhana.",detail:"Saatnya menggabungkan Events, Motion, Looks, dan Control untuk membuat animasi atau game sederhana.",task:"Rancang game sederhana: karakter bergerak, menghindari rintangan, dan mendapatkan poin.",blocks:["Events + Motion","Control + Sensing","Variables untuk skor"]}
+];
+const questions=[
+ {q:"Scratch termasuk jenis bahasa pemrograman ...",a:["Visual berbasis blok","Bahasa mesin","Bahasa markup"],c:0,e:"Scratch menggunakan blok visual yang disusun seperti puzzle."},
+ {q:"Objek atau karakter yang dapat diprogram di Scratch disebut ...",a:["Stage","Sprite","Backdrop"],c:1,e:"Sprite adalah objek atau karakter yang menjalankan perintah."},
+ {q:"Blok untuk menggerakkan sprite maju 10 langkah adalah ...",a:["say Hello","move 10 steps","play sound"],c:1,e:"Move 10 steps berada pada kelompok Motion."},
+ {q:"Apa fungsi blok when green flag clicked?",a:["Menghapus sprite","Memulai skrip saat bendera diklik","Mengganti latar"],c:1,e:"Blok Events ini memulai skrip ketika bendera hijau diklik."},
+ {q:"Blok repeat (4) digunakan untuk ...",a:["Mengulang perintah 4 kali","Menghentikan program","Mengubah warna"],c:0,e:"Repeat mengulang blok di dalamnya sebanyak jumlah yang ditentukan."},
+ {q:"Tempat sprite tampil dan bergerak disebut ...",a:["Code area","Palette","Stage"],c:2,e:"Stage adalah panggung tempat proyek Scratch ditampilkan."},
+ {q:"Kelompok blok untuk mengubah kostum dan percakapan adalah ...",a:["Looks","Motion","Events"],c:0,e:"Looks mengatur tampilan sprite, termasuk kostum dan balon kata."}
+];
+const DEFAULT_STATE={points:0,completed:[],bestQuiz:0,quizDone:0,projectDone:false,missionsDone:[]};
+let state={...DEFAULT_STATE};
+let storageMode="memori";
+let page="home",quizIndex=0,quizScore=0,quizAnswered=false,stack=[];
+const DB_NAME="ScratchLearningArenaDB", DB_STORE="progress", DB_KEY="main";
+function openProgressDB(){
+ return new Promise((resolve,reject)=>{
+  if(!("indexedDB" in window)){reject(new Error("IndexedDB tidak tersedia"));return;}
+  const req=indexedDB.open(DB_NAME,1);
+  req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(DB_STORE))db.createObjectStore(DB_STORE)};
+  req.onsuccess=()=>resolve(req.result);
+  req.onerror=()=>reject(req.error||new Error("Gagal membuka database"));
+ });
+}
+async function loadState(){
+ try{
+  const db=await openProgressDB();
+  const data=await new Promise((resolve,reject)=>{
+   const tx=db.transaction(DB_STORE,"readonly"),req=tx.objectStore(DB_STORE).get(DB_KEY);
+   req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+  });
+  db.close();
+  if(data&&typeof data==="object")state={...DEFAULT_STATE,...data};
+  storageMode="indexedDB";
+ }catch(e){
+  try{
+   const raw=window.localStorage.getItem("sla_state");
+   if(raw){const parsed=JSON.parse(raw);state={...DEFAULT_STATE,...parsed};}
+   window.localStorage.setItem("sla_storage_test","ok");
+   window.localStorage.removeItem("sla_storage_test");
+   storageMode="localStorage";
+  }catch(err){storageMode="memori";}
+ }
+ updateStorageNotice();
+}
+async function save(){
+ const snapshot=JSON.stringify(state);
+ try{
+  const db=await openProgressDB();
+  await new Promise((resolve,reject)=>{
+   const tx=db.transaction(DB_STORE,"readwrite");
+   tx.objectStore(DB_STORE).put(JSON.parse(snapshot),DB_KEY);
+   tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
+  });
+  db.close();storageMode="indexedDB";
+ }catch(e){
+  try{window.localStorage.setItem("sla_state",snapshot);storageMode="localStorage";}
+  catch(err){storageMode="memori";}
+ }
+ updateStorageNotice();
+ const pts=document.getElementById("topPoints");if(pts)pts.textContent=state.points;
+}
+function updateStorageNotice(){
+ const el=document.getElementById("storageStatus");
+ if(!el)return;
+ if(storageMode==="indexedDB")el.innerHTML="💾 Progres tersimpan otomatis di perangkat ini (IndexedDB).";
+ else if(storageMode==="localStorage")el.innerHTML="💾 Progres tersimpan otomatis di browser ini (LocalStorage).";
+ else el.innerHTML="⚠️ Penyimpanan permanen tidak tersedia pada cara aplikasi ini dibuka. Gunakan Ekspor progres sebagai cadangan.";
+}
+function exportProgress(){
+ const blob=new Blob([JSON.stringify({app:"Scratch Learning Arena",version:2.0,state},null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="progres-scratch-learning-arena.json";a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function importProgress(input){
+ const file=input.files&&input.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=async()=>{try{
+  const obj=JSON.parse(reader.result),incoming=obj.state||obj;
+  if(!incoming||!Array.isArray(incoming.completed)||typeof incoming.points!=="number")throw new Error("Format tidak sesuai");
+  state={...DEFAULT_STATE,...incoming};await save();alert("Progres berhasil dipulihkan.");go("achievement");
+ }catch(e){alert("File progres tidak valid atau rusak.");}};
+ reader.readAsText(file);input.value="";
+}
+function go(p){page=p;document.querySelectorAll(".navbtn[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===p));render()}
+function header(title,sub){return `<h1 class="page-title">${title}</h1><div class="muted">${sub}</div>`}
+function render(){
+ save();const m=document.getElementById("main");
+ if(page==="home"){let pct=Math.round(state.completed.length/7*100);m.innerHTML=`
+ <section class="hero"><div class="eyebrow">BELAJAR CODING DENGAN CARA MENYENANGKAN</div><h1>Halo, calon<br>Programmer! 👋</h1><p>Jelajahi dunia Scratch, kenali blok pemrograman, lalu ciptakan animasi dan game pertamamu.</p><button class="btn light" onclick="go('lessons')">Mulai Belajar →</button></section>
+ <div class="stats"><div class="stat"><strong>${state.points} ⭐</strong><span>Total poin</span></div><div class="stat"><strong>${state.completed.length}/7</strong><span>Level selesai</span></div><div class="stat"><strong>${pct}%</strong><span>Progres belajar</span></div></div>
+ <div class="section-head"><div><h2>Perjalanan Belajarmu</h2><div class="muted smalltext">Selesaikan level untuk membuka pencapaian.</div></div><span class="badge">${pct}% selesai</span></div><div class="progress"><i style="width:${pct}%"></i></div>
+ <div class="panel"><div id="storageStatus" class="smalltext">Memeriksa penyimpanan...</div><p class="muted smalltext">Gunakan menu Ekspor Progres untuk membuat cadangan yang dapat dipindahkan ke perangkat lain.</p></div><div class="section-head"><h2>Mulai dari sini</h2></div><div class="grid"><div class="card"><div style="font-size:27px">🧩</div><h3>Kenali blok Scratch</h3><p class="muted smalltext">Coba susun blok dan jalankan simulasi gerak.</p><button class="btn ghost small" onclick="go('simulator')">Buka simulator</button></div><div class="card"><div style="font-size:27px">🎯</div><h3>Uji pemahamanmu</h3><p class="muted smalltext">Jawab pertanyaan dan kumpulkan poin.</p><button class="btn ghost small" onclick="startQuiz()">Mulai kuis</button></div></div>`}
+ if(page==="lessons"){m.innerHTML=header("📚 Peta Belajar Scratch","Ikuti level secara berurutan. Baca materi, kerjakan tantangan, lalu tandai selesai.")+`<div class="grid" style="margin-top:16px">${lessons.map((l,i)=>`<div class="card"><div class="lesson"><div class="levelno">${i+1}</div><div style="flex:1"><h3>${l.title}</h3><p>${l.desc}</p><span class="tag ${state.completed.includes(i)?'':'lock'}">${state.completed.includes(i)?'✓ Selesai':'Level '+(i+1)}</span><div style="margin-top:11px"><button class="btn small ${state.completed.includes(i)?'ghost':''}" onclick="openLesson(${i})"> ${state.completed.includes(i)?'Pelajari lagi':'Buka materi'} </button></div></div></div></div>`).join("")}</div>`}
+ if(page==="simulator"){m.innerHTML=header("🧩 Scratch Simulator 2.0","Susun blok seperti Scratch. Seret dengan mouse atau sentuh dan geser blok ke area kerja.")+`
+ <div class="sla2-intro"><div><span class="sla2-tag">SCRATCH-LIKE BLOCK EDITOR</span><p class="muted smalltext">Blok dapat ditambahkan dari palet, dipindahkan urutannya, dan dihapus kapan saja.</p></div><div class="sla2-actions"><button class="btn ghost small" onclick="resetStage()">↺ Reset panggung</button></div></div>
+ <div class="sla2-editor">
+  <section class="sla2-pane"><h3>1. Palet blok</h3><div class="sla2-palette" id="sla2Palette">
+   <button class="sla2-block event" data-kind="event" data-label="when flag clicked" draggable="true">⚑ when green flag clicked <span class="block-hint">EVENT</span></button>
+   <button class="sla2-block event" data-kind="event" data-label="when this sprite clicked" draggable="true">🖱 when this sprite clicked</button>
+   <button class="sla2-block motion" data-kind="motion" data-label="move 10 steps" draggable="true">↗ move 10 steps <span class="block-hint">MOTION</span></button>
+   <button class="sla2-block motion" data-kind="motion" data-label="turn 15 degrees" draggable="true">↻ turn 15 degrees</button>
+   <button class="sla2-block motion" data-kind="motion" data-label="go to x:0 y:0" draggable="true">⊙ go to x:0 y:0</button>
+   <button class="sla2-block looks" data-kind="looks" data-label="say Halo! for 2 seconds" draggable="true">💬 say Halo! for 2 seconds <span class="block-hint">LOOKS</span></button>
+   <button class="sla2-block looks" data-kind="looks" data-label="change size by 10" draggable="true">＋ change size by 10</button>
+  </div><p class="sla2-help">HP: sentuh dan tahan blok, lalu geser. Laptop: klik-tahan dan seret. Ketuk blok untuk menambahkan dengan cepat.</p></section>
+  <section class="sla2-pane"><h3>2. Area kode <span class="sla2-tag">WORKSPACE</span></h3><div class="sla2-workspace" id="sla2Workspace" aria-label="Area susunan blok">${renderStackHTML()}</div>
+   <div class="sla2-actions"><button class="btn" onclick="runScratchProgram()">▶ Jalankan</button><button class="btn ghost" onclick="clearScratchStack()">Hapus semua</button></div>
+   <p class="sla2-help">Seret blok di area ini untuk mengubah urutan. Tekan tombol × untuk menghapus blok.</p><div id="sla2RunMessage" class="sla2-toast">Program siap. Tambahkan blok Events, Motion, atau Looks.</div>
+  </section>
+  <section class="sla2-pane"><h3>3. Panggung</h3><div class="sla2-stage" id="sla2Stage"><span class="sla2-stage-label">STAGE</span><div id="sla2Speech" class="sla2-speech"></div><div class="sla2-cat" id="sla2Cat">🐱</div></div><p class="sla2-help">Hasil program akan terlihat di sini.</p>
+   <h3 style="margin-top:17px">Misi coding</h3><div id="sla2MissionList">${renderMissionList()}</div><div id="sla2MissionFeedback" class="sla2-toast">Pilih misi, susun blok, lalu periksa hasilnya.</div>
+  </section>
+ </div>
+ <div class="callout"><b>Catatan pembelajaran:</b> Ini simulator edukasi yang meniru cara kerja blok Scratch untuk latihan Events, Motion, dan Looks. Bukan editor resmi Scratch dan belum menjalankan seluruh fitur bahasa Scratch.</div>`;
+ setupScratchDnD();}
+ if(page==="quiz"){m.innerHTML=header("🎯 Quiz Arena","Jawab pertanyaan untuk menguji pemahamanmu tentang Scratch.")+`<div class="panel" id="quizBox"><div class="muted smalltext">Kuis terdiri dari 7 pertanyaan.</div><h2 style="margin:8px 0">Siap menerima tantangan?</h2><p class="muted">Setiap jawaban benar bernilai 10 poin. Baca pembahasan setelah menjawab.</p><button class="btn" onclick="startQuiz()">Mulai Quiz Arena →</button></div>`}
+ if(page==="project"){m.innerHTML=header("🚀 Mini Project","Terapkan konsep Scratch melalui proyek kecil.")+`<div class="grid"><div class="card"><div style="font-size:34px">🐱</div><h3>Proyek 1: Kucing Bergerak</h3><p class="muted smalltext">Buat sprite bergerak saat bendera hijau diklik.</p><ol class="smalltext"><li>Tambahkan event bendera hijau.</li><li>Tambahkan blok move 10 steps.</li><li>Tambahkan blok say Halo!</li></ol><button class="btn small" onclick="go('simulator')">Coba di simulator</button></div><div class="card"><div style="font-size:34px">🎮</div><h3>Proyek 2: Game Hindari Rintangan</h3><p class="muted smalltext">Rancang karakter yang bergerak dan menghindari objek.</p><ol class="smalltext"><li>Pilih sprite pemain dan rintangan.</li><li>Gunakan Events dan Motion.</li><li>Tambahkan kondisi jika menyentuh rintangan.</li></ol><span class="tag">Tantangan lanjutan</span></div></div><div class="panel"><h3>Checklist proyek pertama</h3><div id="projectChecks"><label><input type="checkbox"> Saya memilih sprite.</label><br><label><input type="checkbox"> Saya menambahkan blok Events.</label><br><label><input type="checkbox"> Saya menambahkan blok Motion.</label><br><label><input type="checkbox"> Saya mencoba menjalankan program.</label></div><button class="btn orange" style="margin-top:14px" onclick="finishProject()">Tandai proyek selesai +20 poin</button><p class="muted smalltext">Poin proyek hanya diberikan satu kali.</p></div>`}
+ if(page==="achievement"){let pct=Math.round(state.completed.length/7*100);m.innerHTML=header("🏆 Prestasi Belajar","Lihat pencapaian dan progres yang tersimpan di perangkat ini.")+`<div class="stats"><div class="stat"><strong>${state.points} ⭐</strong><span>Total poin</span></div><div class="stat"><strong>${state.bestQuiz}/70</strong><span>Skor kuis terbaik</span></div><div class="stat"><strong>${state.quizDone}</strong><span>Kuis diselesaikan</span></div></div><div class="panel"><h3>Medali pencapaian</h3><div class="grid"><div><div style="font-size:30px">🌱</div><b>Petualang Pemula</b><div class="muted smalltext">Mulai belajar Scratch.</div></div><div><div style="font-size:30px">${state.completed.length>=3?'🥉':'🔒'}</div><b>Penjelajah Blok</b><div class="muted smalltext">Selesaikan 3 level.</div></div><div><div style="font-size:30px">${state.completed.length===7?'🥇':'🔒'}</div><b>Scratch Master</b><div class="muted smalltext">Selesaikan 7 level.</div></div><div><div style="font-size:30px">${state.bestQuiz>=50?'🏅':'🔒'}</div><b>Quiz Champion</b><div class="muted smalltext">Raih minimal 50 poin kuis.</div></div></div></div><div class="panel"><h3>Status penyimpanan</h3><div id="storageStatus" class="smalltext">Memeriksa penyimpanan...</div><p class="muted smalltext">Ekspor progres untuk menyimpan cadangan, atau impor file cadangan untuk memulihkan hasil belajar.</p><button class="btn small" onclick="exportProgress()">Ekspor progres JSON</button></div><div class="panel"><h3>Progres level</h3><div class="progress"><i style="width:${pct}%"></i></div><p class="muted smalltext">${state.completed.length} dari 7 level telah selesai (${pct}%).</p></div>`}
+}
+function openLesson(i){const l=lessons[i];document.getElementById("main").innerHTML=`<button class="btn ghost small" onclick="go('lessons')">← Kembali ke peta belajar</button><div style="margin-top:17px">${header("LEVEL "+(i+1)+": "+l.title,l.desc)}</div><div class="panel"><h3>📖 Materi singkat</h3><p>${l.detail}</p><div class="callout"><b>Contoh blok / konsep</b><ul>${l.blocks.map(x=>`<li>${x}</li>`).join("")}</ul></div><h3>🎯 Tantangan level</h3><p>${l.task}</p><button class="btn orange" onclick="completeLesson(${i})">${state.completed.includes(i)?'Sudah selesai ✓':'Tandai selesai +10 poin'}</button></div>`}
+function completeLesson(i){if(!state.completed.includes(i)){state.completed.push(i);state.points+=10;save()}openLesson(i)}
+const scratchMissions=[
+ {title:"Misi 1 — Mulai Bergerak",desc:"Gunakan bendera hijau dan gerakkan kucing 10 langkah.",required:["event:when flag clicked","motion:move 10 steps"]},
+ {title:"Misi 2 — Bergerak dan Berputar",desc:"Buat kucing bergerak, lalu berputar 15 derajat.",required:["motion:move 10 steps","motion:turn 15 degrees"]},
+ {title:"Misi 3 — Sapa Teman",desc:"Mulai dengan bendera hijau, gerakkan kucing, lalu tampilkan balon Halo!.",required:["event:when flag clicked","motion:move 10 steps","looks:say Halo! for 2 seconds"]}
+];
+let activeMission=0, touchDrag=null, touchGhost=null, suppressPaletteClick=false;
+function renderStackHTML(){
+ if(!stack.length)return '<div class="sla2-empty">🧩<div>Seret blok ke sini<br><small>atau ketuk blok pada palet</small></div></div>';
+ return stack.map((b,i)=>`<div class="sla2-stack-block" draggable="true" data-stack-index="${i}"><button class="sla2-block ${b.type}" type="button" tabindex="-1">${blockEmoji(b.type)} ${b.label}</button><button class="sla2-remove" type="button" aria-label="Hapus blok" onclick="removeScratchBlock(${i})">×</button></div>`).join("");
+}
+function blockEmoji(type){return type==="event"?"⚑":type==="motion"?"↗":"💬"}
+function renderMissionList(){
+ return scratchMissions.map((m,i)=>`<div class="sla2-mission ${activeMission===i?'active':''}"><span>${state.missionsDone.includes(i)?'🏅':'🎯'}</span><button onclick="selectMission(${i})"><b>${m.title}</b><small>${m.desc}</small><small>${state.missionsDone.includes(i)?'Misi selesai ✓':'Target: '+m.required.length+' blok'}</small></button></div>`).join("");
+}
+function refreshScratchWorkspace(){
+ const el=document.getElementById("sla2Workspace");if(el){el.innerHTML=renderStackHTML();bindStackDragItems(el);}
+ const list=document.getElementById("sla2MissionList");if(list)list.innerHTML=renderMissionList();
+}
+function setupScratchDnD(){
+ const palette=document.getElementById("sla2Palette"),workspace=document.getElementById("sla2Workspace");
+ if(!palette||!workspace)return;
+ palette.querySelectorAll("[data-kind]").forEach(el=>{
+  el.addEventListener("click",()=>{if(suppressPaletteClick){suppressPaletteClick=false;return;}stack.push({label:el.dataset.label,type:el.dataset.kind});refreshScratchWorkspace();});
+  el.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/plain",JSON.stringify({source:"palette",label:el.dataset.label,type:el.dataset.kind}));e.dataTransfer.effectAllowed="copy";});
+ });
+ workspace.addEventListener("dragover",e=>{e.preventDefault();workspace.classList.add("drag-over");});
+ workspace.addEventListener("dragleave",e=>{if(!workspace.contains(e.relatedTarget))workspace.classList.remove("drag-over");});
+ workspace.addEventListener("drop",e=>{
+  e.preventDefault();workspace.classList.remove("drag-over");
+  try{const d=JSON.parse(e.dataTransfer.getData("text/plain"));if(d.source==="palette")stack.push({label:d.label,type:d.type});else if(d.source==="stack"){const [item]=stack.splice(d.index,1);stack.splice(dropIndexAt(e.clientY,workspace),0,item);}refreshScratchWorkspace();}catch(err){}
+ });
+ bindStackDragItems(workspace);
+ // Pointer-based dragging gives touch screens the same drag/drop behavior.
+ palette.querySelectorAll("[data-kind]").forEach(el=>el.addEventListener("pointerdown",e=>{
+  if(e.pointerType==="mouse")return;
+  e.preventDefault();suppressPaletteClick=true;setTimeout(()=>{suppressPaletteClick=false;},700);
+  beginTouchDrag({source:"palette",label:el.dataset.label,type:el.dataset.kind},e);
+ }));
+}
+function bindStackDragItems(workspace){
+ if(!workspace)return;
+ workspace.querySelectorAll("[data-stack-index]").forEach(el=>{
+  el.addEventListener("dragstart",e=>{
+   const index=Number(el.dataset.stackIndex);e.dataTransfer.setData("text/plain",JSON.stringify({source:"stack",index}));e.dataTransfer.effectAllowed="move";
+  });
+  el.addEventListener("pointerdown",e=>{
+   if(e.pointerType==="mouse")return;
+   if(e.target.closest(".sla2-remove"))return;
+   e.preventDefault();beginTouchDrag({source:"stack",index:Number(el.dataset.stackIndex)},e);
+  });
+ });
+}
+function beginTouchDrag(data,e){
+ touchDrag=data;touchGhost=document.createElement("div");touchGhost.className="sla2-touch-ghost sla2-block "+(data.type||stack[data.index]?.type||"motion");
+ touchGhost.textContent=data.label||stack[data.index]?.label;document.body.appendChild(touchGhost);moveTouchGhost(e.clientX,e.clientY);
+ const move=ev=>{if(!touchDrag)return;ev.preventDefault();moveTouchGhost(ev.clientX,ev.clientY);};
+ const up=ev=>{if(!touchDrag)return;const target=document.elementFromPoint(ev.clientX,ev.clientY),ws=document.getElementById("sla2Workspace");
+  if(ws&&(target===ws||ws.contains(target))){if(touchDrag.source==="palette")stack.push({label:touchDrag.label,type:touchDrag.type});else{const [item]=stack.splice(touchDrag.index,1);stack.splice(dropIndexAt(ev.clientY,ws),0,item);}refreshScratchWorkspace();}
+  cleanupTouchDrag();window.removeEventListener("pointermove",move);window.removeEventListener("pointerup",up);window.removeEventListener("pointercancel",up);
+ };
+ window.addEventListener("pointermove",move,{passive:false});window.addEventListener("pointerup",up);window.addEventListener("pointercancel",up);
+}
+function moveTouchGhost(x,y){if(touchGhost){touchGhost.style.left=x+"px";touchGhost.style.top=y+"px";}}
+function cleanupTouchDrag(){if(touchGhost)touchGhost.remove();touchGhost=null;touchDrag=null;}
+function dropIndexAt(y,workspace){
+ const items=[...workspace.querySelectorAll("[data-stack-index]")];
+ for(let i=0;i<items.length;i++){const r=items[i].getBoundingClientRect();if(y<r.top+r.height/2)return i;}
+ return stack.length;
+}
+function removeScratchBlock(i){stack.splice(i,1);refreshScratchWorkspace();}
+function clearScratchStack(){stack=[];refreshScratchWorkspace();document.getElementById("sla2RunMessage").textContent="Area kode sudah dikosongkan.";}
+function selectMission(i){activeMission=i;const list=document.getElementById("sla2MissionList");if(list)list.innerHTML=renderMissionList();const f=document.getElementById("sla2MissionFeedback");if(f)f.textContent="Misi dipilih: "+scratchMissions[i].desc;}
+function resetStage(){const cat=document.getElementById("sla2Cat"),speech=document.getElementById("sla2Speech");if(cat){cat.style.left="calc(50% - 25px)";cat.style.top="calc(50% - 27px)";cat.style.transform="rotate(0deg) scale(1)";}if(speech)speech.style.display="none";const m=document.getElementById("sla2RunMessage");if(m)m.textContent="Panggung direset.";}
+function runScratchProgram(){
+ const cat=document.getElementById("sla2Cat"),speech=document.getElementById("sla2Speech"),msg=document.getElementById("sla2RunMessage");
+ if(!stack.length){msg.textContent="Tambahkan blok terlebih dahulu.";return;}
+ resetStage();let dx=0,dy=0,deg=0,scale=1,says=[],hasEvent=stack.some(b=>b.type==="event");
+ stack.forEach(b=>{
+  if(b.type==="motion"&&b.label==="move 10 steps")dx+=18;
+  if(b.type==="motion"&&b.label==="turn 15 degrees")deg+=15;
+  if(b.type==="motion"&&b.label==="go to x:0 y:0"){dx=0;dy=0;}
+  if(b.type==="looks"&&b.label.startsWith("say"))says.push("Halo!");
+  if(b.type==="looks"&&b.label.startsWith("change size"))scale+=.1;
+ });
+ const maxX=Math.max(0,Math.min(180,dx)),maxY=Math.max(-65,Math.min(65,dy));
+ if(cat){cat.style.left=`calc(50% - 25px + ${maxX}px)`;cat.style.top=`calc(50% - 27px + ${maxY}px)`;cat.style.transform=`rotate(${deg}deg) scale(${scale})`;}
+ if(speech&&says.length){speech.textContent=says[says.length-1];speech.style.display="block";}
+ msg.textContent=(hasEvent?"⚑ Event ditemukan. ":"")+(stack.length+" blok dijalankan. "+(says.length?"Sprite mengatakan Halo!":"Amati gerakan sprite di panggung."));
+ checkScratchMission();
+}
+async function checkScratchMission(){
+ const mission=scratchMissions[activeMission],have=stack.map(b=>b.type+":"+b.label);
+ const passed=mission.required.every(req=>have.includes(req));
+ const feedback=document.getElementById("sla2MissionFeedback");
+ if(passed){
+  if(!state.missionsDone.includes(activeMission)){state.missionsDone.push(activeMission);state.points+=15;await save();if(feedback)feedback.textContent="🎉 Misi berhasil! +15 poin. Susunan blokmu memenuhi target."; }
+  else if(feedback)feedback.textContent="🏅 Misi ini sudah pernah diselesaikan. Coba misi berikutnya!";
+  const list=document.getElementById("sla2MissionList");if(list)list.innerHTML=renderMissionList();
+ }else if(feedback)feedback.textContent="Belum selesai. Periksa kembali jenis dan urutan blok sesuai target misi.";
+}
+function startQuiz(){quizIndex=0;quizScore=0;quizAnswered=false;showQuestion()}
+function showQuestion(){page="quiz";document.querySelectorAll(".navbtn[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page==="quiz"));let q=questions[quizIndex];document.getElementById("main").innerHTML=header("🎯 Quiz Arena",`Pertanyaan ${quizIndex+1} dari ${questions.length}`)+`<div class="progress"><i style="width:${(quizIndex/questions.length)*100}%"></i></div><div class="panel" id="quizBox"><span class="badge">SOAL ${quizIndex+1}</span><h2 style="font-size:20px;margin:13px 0">${q.q}</h2><div id="options">${q.a.map((a,i)=>`<button class="quiz-option" onclick="answer(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join("")}</div><div id="quizFeedback"></div></div>`}
+function answer(i){if(quizAnswered)return;quizAnswered=true;let q=questions[quizIndex],ok=i===q.c;if(ok)quizScore+=10;document.querySelectorAll(".quiz-option").forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add("correct");else if(j===i)b.classList.add("wrong")});document.getElementById("quizFeedback").innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Benar! +10 poin 🎉':'Belum tepat.'}</b><br>${q.e}</div><button class="btn" style="margin-top:13px" onclick="nextQuestion()">${quizIndex===questions.length-1?'Lihat hasil':'Soal berikutnya →'}</button>`}
+function nextQuestion(){quizIndex++;if(quizIndex<questions.length){quizAnswered=false;showQuestion()}else{state.points+=quizScore;state.bestQuiz=Math.max(state.bestQuiz,quizScore);state.quizDone++;save();document.getElementById("main").innerHTML=header("🏁 Kuis selesai!","Terima kasih sudah mengikuti Quiz Arena.")+`<div class="panel" style="text-align:center"><div style="font-size:55px">🏆</div><h2>Skormu ${quizScore} / 70</h2><p class="muted">Kamu mendapatkan ${quizScore} poin dari kuis ini.</p><button class="btn" onclick="startQuiz()">Ulangi kuis</button> <button class="btn ghost" onclick="go('achievement')">Lihat prestasi</button></div>`}}
+function finishProject(){if(!state.projectDone){state.projectDone=true;state.points+=20;save();alert("Hebat! Proyek pertama selesai. Kamu mendapat 20 poin.")}else alert("Poin proyek ini sudah pernah diberikan.");go("achievement")}
+document.querySelectorAll(".navbtn[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+document.getElementById("resetBtn").addEventListener("click",async()=>{if(confirm("Hapus semua progres dan skor di perangkat ini?")){state={...DEFAULT_STATE};try{const db=await openProgressDB();await new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,"readwrite");tx.objectStore(DB_STORE).delete(DB_KEY);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close();}catch(e){}try{localStorage.removeItem("sla_state")}catch(e){}await save();stack=[];go("home")}});
+(async()=>{await loadState();state.missionsDone=Array.isArray(state.missionsDone)?state.missionsDone:[];render();})();
+</script>
+</body>
+</html>
